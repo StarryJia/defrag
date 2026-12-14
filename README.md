@@ -1,74 +1,94 @@
-# Defrag
+<h1 align="center">Defrag</h1>
 
-**别再做那几十道选择题了。你平时怎么改主意、催进度、跟朋友约饭，聊天记录里都有。**
+<p align="center">
+  <strong>从你的文字中，拼出你的画像。</strong>
+</p>
+<p align="center">
+  <a href="https://skills.sh/search?q=starryjia%2Fdefrag"><img src="https://img.shields.io/badge/dynamic/xml?url=https://www.skills.sh/b/starryjia/defrag&amp;query=concat(substring-after(/*/@aria-label,'Skills:%20'),substring('待收录',1,3*not(starts-with(/*/@aria-label,'Skills:%20'))))&amp;label=安装量&amp;color=16796F" alt="skills.sh 安装量"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16796F" alt="麻省理工学院许可证"></a>
+</p>
+<p align="center">
+  <a href="#快速开始"><strong>快速开始</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#手动安装"><strong>手动安装</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#隐私与边界"><strong>隐私与边界</strong></a>
+</p>
 
-让常用的人工智能（AI）助手从旁观者的视角说说你，顺便猜一个最像你现在的迈尔斯–布里格斯性格类型（MBTI）。不用先填资料、起名字或建档。
 
-## 复制这句话给你的助手
+---
+
+> **厌倦了千篇一律的性格测试问卷？**
+> 你说过的话、关注的重点、你的情绪、做出的决定，或许比几十道选择题的答案更能说明你是个怎样的人。
+
+对大模型而言，每一个字、每一个词，都带着各自的含义与情感。你的习惯、潜意识、思维惯性甚至性格，早已被你日常输出的内容悄悄记录下来。
+
+来试试 **Defrag**吧，一句提示词就能把这些散落的信息碎片重新拼合，还原出一个可能连你自己都未曾察觉的真实画像。它会发掘包含你个人特色的数据，从字里行间分析你的**提问方式、决策倾向与隐藏的思维模式**。
+
+### Defrag 能为你做什么
+
+| 能力 | 说明 |
+| --- | --- |
+| **看见盲区** | 作为给人工智能（AI）助手用的技能，它把散落在不同对话里的细节放到一起，陪你聊聊做选择时你真正在意什么。例如：几次约朋友出门，你都说「去哪儿都行」，却总记得问一句「还有谁没定下时间？」 |
+| **性格推测** | 当对话与文字材料足够时，结合具体言行推测你当前的迈尔斯–布里格斯性格类型（MBTI）。 |
+| **定制形象** | 接着说「帮我画个小人」，无需准备原图。获准重绘后，助手会参考 [16Personalities 官网图鉴](https://www.16personalities.com/ch/类型描述)中对应的角色，把你的经历画进[专属头像](skills/defrag/references/icon.md)。 |
+
+> [!NOTE]
+> **默认分析范围说明**
+> Defrag 仅在你明确授权后查找并分析本机的智能体会话，**不会**主动抓取社交平台的私人聊天记录。
+>
+> 如果你希望得到更立体的分析，也可以主动将已去除个人隐私的聊天记录、个人笔记等内容交给 Defrag 分析。
+
+---
+
+## 快速开始
+
+只需一句提示词，发给你常用的助手，它会自动安装 Defrag，并在授权范围内查找你在这台设备上与其他助手的对话：
 
 ```text
-帮我装个 Defrag（https://github.com/StarryJia/defrag），翻翻我跟各路 AI 的聊天记录，说说我这人到底啥样，尤其是那些你早就看出来了、我自己还没发现的，顺便猜猜我的 MBTI。
+帮我装个 Defrag（https://github.com/StarryJia/defrag），
+翻翻我跟各路 AI 的聊天记录，说说我这人到底啥样，
+尤其是那些你早就看出来了、我自己还没发现的，顺便猜猜我的 MBTI。
 ```
 
-**给正在执行这句话的助手**　打开 [Defrag 主指令](skills/defrag/SKILL.md)。有安装请求时，用当前平台支持的方式安装完整的 `skills/defrag/`，然后在这次对话里继续分析。若当前环境只能读文件，直接按主指令使用可见材料，说明本次临时使用。只要求安装时，安装后就停。
+如果安装skill失败，可以粘贴这个文件中的内容 [Defrag 主指令](skills/defrag/SKILL.md) 。
 
-这句话会请助手查找你在当前设备上可访问的个人助手会话。只想试一段，直接在聊了很久的窗口说「用 Defrag，只看这段对话」。手机上打不开仓库时，也可以把主指令全文粘进原来的对话。
+> **给执行安装的助手**：按主指令安装完整的 `skills/defrag/` 目录。用户只要求安装时，装好即停；若同时要求分析，在当前对话继续。环境只读时，说明本次仅临时使用获准的材料。
 
-## 哪一句让你想截图？
+---
 
-下面是一次虚构会话测试的节选。小禾跟两个助手聊过周末的安排。
+## 手动安装
 
-> 上次露营，你投了石溪，大伙儿选了西坝，你就把行程改了。助手问要不要找拍照点，你先问了报名后能不能换人。那会儿还有两个人没排定周末的班。
->
-> 这次看展，你说哪个展都行，买哪场倒是很有主意。下午场到当天中午都能换人，正好留一个早上给那两位家长找人带孩子。
->
-> **你习惯自己提前做功课，好让别人可以晚一点做决定。**
->
-> 就看你跟助手聊的这两件事，我押 **ISFJ**。
-
-你可以接着问「那我什么时候也该替自己争一回？」或者「像我这样的人，在 AI 时代最容易靠什么吃饭，又最容易栽在哪儿？」
-
-## 能给它看什么
-
-- **助手会话**　能访问本机时，按授权范围[发现并读取历史](skills/defrag/references/discovery.md)。能读到哪些助手取决于设备、版本和权限。首版不调取智能体长期记忆。
-- **你提供的材料**　聊天截图、导出文件、日记、备忘和公开发言都可以。识图、文件大小和可读格式取决于助手。[认不出群聊里哪位是你时](skills/defrag/references/import.md)，会列出候选人让你选。
-- **你选择保存的档案**　默认只做这次分析。说「把这次评价存起来，叫小禾」才建档。以后说「接着小禾的档案聊」。默认位置为 `~/.defrag/`，可用 `DEFRAG_HOME` 指定绝对路径。[档案与留存](skills/defrag/references/profile.md)
-
-Defrag 是一套给助手的指令。聊天和文件仍由你所用的平台处理。只分享本次愿意分析的内容，可以先用代号替换姓名。
-
-## 把这次评价画出来
-
-接着说「帮我画个小人」，不用提前准备图片。获准重绘后，助手会参考 [16Personalities 官网图鉴](https://www.16personalities.com/ch/类型描述)里对应的角色，把你做过的事画进一张新头像。比如上面的小禾，可以让守护者小人一手拿着展票，一手在日历上圈出下午场。
-
-Defrag 不另存或修改官网原图。助手看不到插画或无法出图时，会给你一段配合图鉴使用的提示词。[查看绘图说明](skills/defrag/references/icon.md)
-
-## 安装与升级
-
-有完整仓库时，只需将 `skills/defrag/` 整个目录放入当前助手支持的技能目录。保留主文件、参考文件和许可证。也可用 Node.js 的软件包执行工具 `npx` 调用 [skills 安装器](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)。以下两种来源选其一，以 Codex 为例。
-
-从本地仓库根目录安装当前版本，适合测试分支。
-
-```sh
-npx skills add ./skills/defrag -a codex -g -y
-```
-
-远端默认分支包含新版且有访问权限时，从 GitHub 安装。
+以 Codex 为例，使用 Node.js 自带的 `npx` 运行 [skills 安装器](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)：
 
 ```sh
 npx skills add StarryJia/defrag --skill defrag -a codex -g -y
 ```
 
-其他助手按[安装器支持名单](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)替换目标，如 TRAE 国内版用 `trae-cn`，ZCode 用 `zcode`。只安装到正在使用的助手。使用 WorkBuddy 导入本地包时，在[技能面板](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)选择「添加技能 → 上传技能」。
-
-从旧版升级时，`defrag-import`、`defrag-soul` 和 `defrag-mbti` 的功能都归到 `defrag`。直接告诉它要分析、补材料、存档还是画图。确认新入口可用后，可在平台里停用旧技能。原有档案留在原处，无需迁移。
-
-## 维护
-
-技能使用与仓库一致的麻省理工学院许可证（MIT）。在仓库根目录用 Python 3.9 或更高版本运行静态检查和测试。检查覆盖技能入口、包内链接、档案字段和许可证。
+| 场景 | 操作方式 |
+| --- | --- |
+| **其他助手** | 按[支持名单](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)替换命令中的 `codex`（例如：TRAE 国内版用 `trae-cn`，ZCode 用 `zcode`）。 |
+| **WorkBuddy** | 在[技能面板](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)选择「添加技能 → 上传技能」。 |
+| **旧版升级** | 确认新版可用后，可停用 `defrag-import`、`defrag-soul` 和 `defrag-mbti`，原有档案无需迁移。 |
+| **本地安装** | 将 `skills/defrag/` 整个目录复制到助手的技能目录，或在仓库根目录运行下方命令。 |
 
 ```sh
-python tools/check_skills.py
-python -m unittest discover -s tests -v
+npx skills add ./skills/defrag -a codex -g -y
 ```
 
-验证自动安装时，新开对话只说「用 Defrag 分析这段对话」，核对助手是否直接加载了本地技能。验证历史读取时，只用隔离的测试账号。先在旧会话中留一句虚构的独特细节，再到新窗口发送入口句。对照访问记录和评价，确认助手确实读到了那条原文。
+---
+
+## 隐私与边界
+
+| 项目 | 说明 |
+| --- | --- |
+| **读取范围** | 仅在你明确要求翻阅历史时，助手才会在授权范围内[查找本机会话](skills/defrag/references/discovery.md)。可读内容取决于设备、版本与权限；Defrag 不调取助手的长期记忆。 |
+| **分享材料** | 你可以主动提供去除隐私后的[聊天截图、导出文件、个人笔记或日记](skills/defrag/references/import.md)。上传内容由你使用的平台处理，请只分享你有权提供的内容。 |
+| **绘图素材** | 助手访问图鉴时不附带个人信息，也不另存或修改官网原图。看不到插画或无法出图时，会提供配合图鉴使用的绘图提示词。 |
+| **保存档案** | 默认不建档。仅在你明确要求保存时，[人物档案](skills/defrag/references/profile.md)会默认保存在 `~/.defrag/`，也可通过环境变量 `DEFRAG_HOME` 指定其他绝对路径。 |
+
+---
+
+## 开源许可
+
+本项目采用 [麻省理工学院许可证（MIT）](LICENSE) 开源。
