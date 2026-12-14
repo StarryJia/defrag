@@ -1,10 +1,23 @@
 <h1 align="center">Defrag</h1>
 
 <p align="center">
+  <strong>简体中文</strong>
+  &nbsp;·&nbsp;
+  <a href="README.zh-Hant.md">繁體中文</a>
+  &nbsp;·&nbsp;
+  <a href="README.en.md">English</a>
+  &nbsp;·&nbsp;
+  <a href="README.ja.md">日本語</a>
+  &nbsp;·&nbsp;
+  <a href="README.ko.md">한국어</a>
+</p>
+
+<p align="center">
   <strong>你每天都在问 AI 问题，肯定也在某个瞬间想过「它到底有多了解我？」</strong>
 </p>
 <p align="center">
-  <a href="https://skills.sh/search?q=starryjia%2Fdefrag"><img src="https://img.shields.io/badge/dynamic/xml?url=https://www.skills.sh/b/starryjia/defrag&amp;query=concat(substring-after(/*/@aria-label,'Skills:%20'),substring('待收录',1,3*not(starts-with(/*/@aria-label,'Skills:%20'))))&amp;label=安装量&amp;color=16796F" alt="skills.sh 安装量"></a>
+  <a href="skills/defrag/SKILL.md"><img src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-16796F" alt="Agent Skills · SKILL.md"></a>
+  <a href="skills/defrag/SKILL.md"><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FStarryJia%2Fdefrag%2Fmain%2Fskills%2Fdefrag%2FSKILL.md&amp;search=%5E%5Cs%2Aversion%3A%5Cs%2A%5B%22%27%5D%3F%28%5B0-9%5D%5B0-9A-Za-z.%2B-%5D%2A%29&amp;flags=m&amp;replace=v%241&amp;label=%E5%BD%93%E5%89%8D%E7%89%88%E6%9C%AC&amp;color=16796F" alt="Defrag 当前版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16796F" alt="麻省理工学院许可证"></a>
 </p>
 <p align="center">
@@ -27,11 +40,15 @@
 
 ### Defrag 能为你做什么
 
+Defrag 是一款供人工智能（AI）助手使用的技能。它从旁观者的角度分析你的对话和文字记录，帮你理解自己的选择，看清困扰你的问题出在哪儿。
+
 | 能力 | 说明 |
 | --- | --- |
-| **看见盲区** | 作为给人工智能（AI）助手用的技能，它把散落在不同对话里的细节放到一起，陪你聊聊做选择时你真正在意什么。例如：几次约朋友出门，你都说「去哪儿都行」，却总记得问一句「还有谁没定下时间？」 |
-| **性格推测** | 当对话与文字材料足够时，结合具体言行推测你当前的迈尔斯–布里格斯性格类型（MBTI）。 |
-| **定制形象** | 接着说「帮我画个小人」，无需准备原图。获准重绘后，助手会参考 [16Personalities 官网图鉴](https://www.16personalities.com/ch/类型描述)中对应的角色，把你的经历画进[专属头像](skills/defrag/references/icon.md)。 |
+| **看见盲区** | 对照你对自己的评价和你在不同处境下做出的选择，指出容易被你忽略的行为习惯，以及这些习惯带来的好处和代价。 |
+| **刺破信息茧房** | 追溯信息来源，核对看似一致的说法有没有独立依据，找出可能改变你判断的事实和反例。 |
+| **接着聊** | 顺着分析中最值得深挖的发现，提出两三个话题供你选择。沿着你感兴趣的方向，结合你的经历，帮你理清取舍，找到下一步可以尝试的做法。 |
+| **性格推测** | 当你主动询问迈尔斯–布里格斯性格类型（MBTI）时，Defrag 会在材料充分的情况下给出最可能的类型，并说明判断依据。 |
+| **定制形象** | 推测完成后，Defrag 会问你是否需要[专属头像](skills/defrag/references/icon.md)。你也可以直接指定类型。经你授权，助手会参考 [16Personalities 官网图鉴](https://www.16personalities.com/ch/类型描述)中对应的角色，把你的个人经历融入画面，无需提供原图。 |
 
 > [!NOTE]
 > **默认分析范围说明**
@@ -83,7 +100,7 @@ npx skills add ./skills/defrag -a codex -g -y
 | 项目 | 说明 |
 | --- | --- |
 | **读取范围** | 仅在你明确要求翻阅历史时，助手才会在授权范围内[查找本机会话](skills/defrag/references/discovery.md)。可读内容取决于设备、版本与权限；Defrag 不调取助手的长期记忆。 |
-| **分享材料** | 你可以主动提供去除隐私后的[聊天截图、导出文件、个人笔记或日记](skills/defrag/references/import.md)。上传内容由你使用的平台处理，请只分享你有权提供的内容。 |
+| **分享材料** | 你可以主动提供去除隐私后的[聊天截图、导出文件、个人笔记或日记](skills/defrag/references/import.md)，也可以直接提供个人博客链接。上传内容由你使用的大模型处理，请只分享你有权提供的内容。 |
 | **保存档案** | 默认不建档。仅在你明确要求保存时，[人物档案](skills/defrag/references/profile.md)会默认保存在 `~/.defrag/`，也可通过环境变量 `DEFRAG_HOME` 指定其他绝对路径。 |
 
 ---
