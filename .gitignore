@@ -1,0 +1,11 @@
+.defrag/
+souls/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.defrag-check-*/
+*.tmp
+*.swp
+*~
