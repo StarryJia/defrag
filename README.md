@@ -1,7 +1,7 @@
 <h1 align="center">Defrag</h1>
 
 <p align="center">
-  <strong>从你的文字中，拼出你的画像。</strong>
+  <strong>你每天都在问 AI 问题，肯也在某个瞬间想过，AI到底有多了解你。</strong>
 </p>
 <p align="center">
   <a href="https://skills.sh/search?q=starryjia%2Fdefrag"><img src="https://img.shields.io/badge/dynamic/xml?url=https://www.skills.sh/b/starryjia/defrag&amp;query=concat(substring-after(/*/@aria-label,'Skills:%20'),substring('待收录',1,3*not(starts-with(/*/@aria-label,'Skills:%20'))))&amp;label=安装量&amp;color=16796F" alt="skills.sh 安装量"></a>
