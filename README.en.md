@@ -45,7 +45,7 @@ Defrag is a skill for artificial intelligence (AI) assistants. It takes an outsi
 | --- | --- |
 | **See your blind spots** | Defrag compares how you describe yourself with the choices you make in different situations. It points out habits you may overlook, where they help, and what they cost you. |
 | **Break out of your filter bubble** | Defrag traces claims back to their sources, checks whether apparent agreement rests on independent evidence, and looks for facts and counterexamples that could change your mind. |
-| **Keep talking** | Defrag picks two or three threads worth exploring. Choose one and it draws on your experiences to help you weigh the trade-offs and decide what to try next. |
+| **Spark** | Defrag spots connections you may have missed between seemingly unrelated experiences and shares them as they emerge. If you'd like to explore further, it can help you see a problem in a new light and find a direction that suits you. |
 | **Explore your personality type** | If you ask about your Myers–Briggs Type Indicator (MBTI) type and there's enough evidence, Defrag suggests the most likely fit and explains why. |
 | **Create a custom avatar** | After suggesting a type, Defrag asks if you'd like a [personalized avatar](skills/defrag/references/icon.md). You can also specify a type yourself. With your permission, the assistant uses the corresponding [16Personalities character](https://www.16personalities.com/personality-types) as a reference and weaves details from your life into the illustration. You don't need to supply an image. |
 
