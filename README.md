@@ -48,7 +48,7 @@
 ```text
 帮我装个 Defrag（https://github.com/StarryJia/defrag），
 翻翻我跟各路 AI 的聊天记录，说说我这人到底啥样，
-尤其是那些你早就看出来了、我自己还没发现的，顺便猜猜我的 MBTI。
+尤其是那些你早就看出来了、我自己还没发现的内容。
 ```
 
 如果安装skill失败，可以粘贴这个文件中的内容 [Defrag 主指令](skills/defrag/SKILL.md) 。
@@ -84,7 +84,6 @@ npx skills add ./skills/defrag -a codex -g -y
 | --- | --- |
 | **读取范围** | 仅在你明确要求翻阅历史时，助手才会在授权范围内[查找本机会话](skills/defrag/references/discovery.md)。可读内容取决于设备、版本与权限；Defrag 不调取助手的长期记忆。 |
 | **分享材料** | 你可以主动提供去除隐私后的[聊天截图、导出文件、个人笔记或日记](skills/defrag/references/import.md)。上传内容由你使用的平台处理，请只分享你有权提供的内容。 |
-| **绘图素材** | 助手访问图鉴时不附带个人信息，也不另存或修改官网原图。看不到插画或无法出图时，会提供配合图鉴使用的绘图提示词。 |
 | **保存档案** | 默认不建档。仅在你明确要求保存时，[人物档案](skills/defrag/references/profile.md)会默认保存在 `~/.defrag/`，也可通过环境变量 `DEFRAG_HOME` 指定其他绝对路径。 |
 
 ---
