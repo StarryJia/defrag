@@ -63,8 +63,9 @@ Send this prompt to your usual assistant. It will install Defrag and look for co
 
 ```text
 Install Defrag for me (https://github.com/StarryJia/defrag).
-Look through my chats with different AI assistants and tell me what I'm like.
-I'm especially interested in things you've picked up on that I haven't noticed about myself.
+First, show me which AI assistants are installed on this computer.
+Wait for me to confirm which ones to include before reading my chats with them.
+Tell me how I come across to you, especially anything you've noticed about me that I haven't picked up on yet.
 ```
 
 If installation fails, paste the contents of [Defrag's main instructions](skills/defrag/SKILL.md) into the chat.
