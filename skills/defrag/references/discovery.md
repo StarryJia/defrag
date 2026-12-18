@@ -8,6 +8,15 @@
 
 在本机完成匹配，只返回助手名称。若安装名单会交给远程服务处理，检查前先说明并取得同意，或让用户直接指定助手。不要启动候选程序、读取配置内容、列出完整软件清单或返回用户名和路径。不要用下方的会话位置判断是否安装，也不访问会话目录、标题、索引、数据库或正文，不统计记录数量。无法单独核对安装标记时，跳过检测，请用户指定助手。
 
+**单独检查命令行助手。** 即使没有桌面应用或编辑器扩展，也要在 `PATH` 中逐项核对以下命令。用户点名时只查对应项，同一命令行助手的多个入口只列一次。
+
+- Qwen Code `qwen`、Kimi Code `kimi`、Qoder CLI `qoder` 或 `qodercli`、CodeBuddy Code `codebuddy`、TraeCode `traecli`。
+- Claude Code `claude`、Codex `codex`、Gemini CLI `gemini`、GitHub Copilot CLI `copilot`、OpenCode `opencode`、OpenClaw `openclaw`、Antigravity CLI `agy`、Cursor CLI `cursor-agent`。
+
+Windows 同时识别 `.exe`、`.cmd`、`.bat` 和 `.ps1`。例如在 PowerShell 中用 `if (Get-Command -Name qwen -CommandType Application,ExternalScript -ErrorAction SilentlyContinue) { 'Qwen Code' }`，可识别 npm 安装的 `qwen.cmd` 或 `qwen.ps1`。macOS 和 Linux 按命令名查找可执行文件。仅凭命令别名、函数或其他助手使用的模型名，不能确认安装。
+
+`PATH` 中没找到时，只补查常用安装目录下的同名入口。Windows 查 `%APPDATA%\npm\`，Qwen Code 另查[独立安装版](https://github.com/QwenLM/qwen-code/blob/main/scripts/installation/install-qwen-standalone.ps1)的 `%LOCALAPPDATA%\qwen-code\bin\qwen.cmd`。macOS 和 Linux 查 `~/.local/bin/`，使用 Homebrew 时另查其安装目录下的 `bin/`。
+
 ## 第二步：让用户选择并确认
 
 列出检测到的助手，说明还没查看聊天。用户可多选、全选或补充其他来源，包括已卸载助手留下的记录。没检测到某个助手时，不据此判断它有没有历史记录。
