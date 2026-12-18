@@ -4,18 +4,50 @@
 
 ## 第一步：识别已安装的助手
 
-用户指定助手时，只核对点名的产品。想看「各路 AI」时，在本机按已知产品逐项检查应用安装信息、可执行文件是否存在或编辑器扩展的安装标记。区分桌面版、命令行版和编辑器。只能看到远程服务器、容器或 Windows 的 Linux 子系统时，先说明实际可见范围。
+用户指定助手时，只核对点名的产品。想看「各路 AI」时，先按安装来源发现助手，再用已知入口补查。下方产品名和会话位置表不限定发现范围。只能访问远程服务器、容器、WSL 或 ChromeOS 的 Linux 环境时，先说明实际可见范围。
 
-在本机完成匹配，只返回助手名称。若安装名单会交给远程服务处理，检查前先说明并取得同意，或让用户直接指定助手。不要启动候选程序、读取配置内容、列出完整软件清单或返回用户名和路径。不要用下方的会话位置判断是否安装，也不访问会话目录、标题、索引、数据库或正文，不统计记录数量。无法单独核对安装标记时，跳过检测，请用户指定助手。
+在本机完成筛选，只返回命中的助手名称和形态。若安装名单会交给远程服务处理，检查前先说明并取得同意，或让用户直接指定助手。不要启动候选程序、读取用户配置、输出完整软件清单、用户名或路径。不要用会话位置判断是否安装，也不访问会话目录、标题、索引、数据库或正文，不统计记录数量。
 
-**单独检查命令行助手。** 即使没有桌面应用或编辑器扩展，也要在 `PATH` 中逐项核对以下命令。用户点名时只查对应项，同一命令行助手的多个入口只列一次。
+### 按安装来源发现助手
 
-- Qwen Code `qwen`、Kimi Code `kimi`、Qoder CLI `qoder` 或 `qodercli`、CodeBuddy Code `codebuddy`、TraeCode `traecli`。
-- Claude Code `claude`、Codex `codex`、Gemini CLI `gemini`、GitHub Copilot CLI `copilot`、OpenCode `opencode`、OpenClaw `openclaw`、Antigravity CLI `agy`、Cursor CLI `cursor-agent`。
+逐类检查，某一类没有结果也继续。用安装登记中的名称、发布者、类别和公开简介识别对话助手、编程助手及能代用户执行任务的智能体。兼顾本地语言和英文描述。名称含 `AI`、`agent` 等字样时要核实用途，排除普通系统服务、开发库和模型文件。
 
-Windows 同时识别 `.exe`、`.cmd`、`.bat` 和 `.ps1`。例如在 PowerShell 中用 `if (Get-Command -Name qwen -CommandType Application,ExternalScript -ErrorAction SilentlyContinue) { 'Qwen Code' }`，可识别 npm 安装的 `qwen.cmd` 或 `qwen.ps1`。macOS 和 Linux 按命令名查找可执行文件。仅凭命令别名、函数或其他助手使用的模型名，不能确认安装。
+- 查**应用**的系统登记和安装标记，区分独立助手和内置助手的编辑器。
+- 查**命令行工具**时，从已安装软件包的命令映射和可执行文件的产品信息中找出入口，连同常见命令逐项核对。没有桌面版也要查。
+- 查**编辑器扩展**时，核对已装扩展的标识、分类和功能说明。仅安装编辑器不足以确认装有某个扩展。
 
-`PATH` 中没找到时，只补查常用安装目录下的同名入口。Windows 查 `%APPDATA%\npm\`，Qwen Code 另查[独立安装版](https://github.com/QwenLM/qwen-code/blob/main/scripts/installation/install-qwen-standalone.ps1)的 `%LOCALAPPDATA%\qwen-code\bin\qwen.cmd`。macOS 和 Linux 查 `~/.local/bin/`，使用 Homebrew 时另查其安装目录下的 `bin/`。
+同一助手的多个入口按形态去重。无法在本机筛选时，只核对能单独查询的安装标记。浏览器、移动端沙箱等环境若无法检查，就说明限制，请用户指定助手，不能据此断言未安装。
+
+### 按系统核对安装入口
+
+命令先查 `PATH`，未命中时按当前系统补查同名入口。不加载 shell 配置，不遍历整盘。`~` 表示当前用户主目录，`<根>` 表示文件系统根目录 `/`。
+
+| 运行环境 | 应用安装标记 | 命令补查目录 |
+| --- | --- | --- |
+| Windows | 应用安装登记、开始菜单入口 | `%APPDATA%\npm\`、`%USERPROFILE%\.local\bin\` |
+| macOS | `/Applications` 和 `~/Applications` 下的 `.app` | `~/.local/bin/`，以及 [Homebrew](https://docs.brew.sh/FAQ#why-should-i-install-homebrew-in-the-default-location) 的 `<根>/opt/homebrew/bin/`（Apple Silicon）和 `<根>/usr/local/bin/`（Intel 或 Rosetta）。两处都查。 |
+| Linux | 软件包登记、[应用菜单](https://specifications.freedesktop.org/menu/latest/paths.html)中的 `.desktop` 条目 | `~/.local/bin/`、`<根>/usr/local/bin/`、`<根>/usr/bin/`、`<根>/home/linuxbrew/.linuxbrew/bin/` |
+| BSD 及其他类 Unix 系统 | 系统软件包和桌面环境的应用登记 | `~/.local/bin/`、`<根>/usr/local/bin/`、`<根>/usr/bin/` |
+| Android、iOS、iPadOS 及其他系统 | 宿主允许查询的应用或扩展标记 | 只查当前环境提供的命令目录。[Termux](https://github.com/termux/termux-packages/wiki/Termux-file-system-layout) 内查 `$PREFIX/bin/` 和 `~/.local/bin/`，只报告该环境内的结果。 |
+
+Windows 识别 `.exe`、`.cmd`、`.bat` 和 `.ps1`，可用 `[bool](Get-Command -Name $name -CommandType Application,ExternalScript -ErrorAction SilentlyContinue)` 在本地判断。类 Unix 系统用 `[ -f "$dir/$name" ] && [ -x "$dir/$name" ]` 核对可执行文件，接受指向可执行文件的符号链接。命令别名和函数不能单独证明安装。
+
+还要核对包管理器和产品指定的安装位置。只查相关路径变量，不输出环境变量清单，相同位置只查一次。
+
+- [npm 全局前缀](https://docs.npmjs.com/cli/v11/configuring-npm/folders/) `NPM_CONFIG_PREFIX` 在 Windows 上直接使用，类 Unix 系统取其下的 `bin/`。Homebrew 自定义前缀取 `HOMEBREW_PREFIX` 下的 `bin/`。
+- 类 Unix 系统使用 [nvm](https://github.com/nvm-sh/nvm#environment-variables) 时，先查 `NVM_BIN`。变量缺失或未命中时，补查 `NVM_DIR` 下各个 `versions/node/<版本>/bin/`。`NVM_DIR` 未设置时按 `$XDG_CONFIG_HOME/nvm` 或默认的 `~/.nvm` 定位。
+
+### 常见命令速查
+
+| 助手 | 命令 | 助手 | 命令 |
+| --- | --- | --- | --- |
+| Antigravity CLI | `agy` | Kimi Code | `kimi` |
+| Claude Code | `claude` | OpenClaw | `openclaw` |
+| CodeBuddy Code | `codebuddy` | [OpenCode](https://github.com/anomalyco/opencode/blob/dev/install) | `opencode`，另查 `~/.opencode/bin/` |
+| Codex | `codex` | Qoder CLI | `qoder` 或 `qodercli` |
+| Cursor CLI | `cursor-agent` | [Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/scripts/installation/install-qwen-standalone.ps1) | `qwen`，Windows 另查 `%LOCALAPPDATA%\qwen-code\bin\` |
+| Gemini CLI | `gemini` | TraeCode | `traecli` |
+| GitHub Copilot CLI | `copilot` | | |
 
 ## 第二步：让用户选择并确认
 
@@ -32,7 +64,7 @@ Windows 同时识别 `.exe`、`.cmd`、`.bat` 和 `.ps1`。例如在 PowerShell 
 
 下方位置表只用于查找用户已选定的来源。用户限定目录时以该目录为界。只查相关的已知路径变量和用户指定的启动配置，相同路径只查一次。跳过符号链接和目录联接，不遍历整盘、其他系统账户、凭据目录或长期记忆。
 
-用户补充了名单外的助手时，可按产品名、版本和系统查官方文档，寻找本地会话位置或导出途径。搜索词中不带本机路径、用户名或聊天内容。
+选定的助手不在位置表中时，可按产品名、版本和系统查官方文档，寻找本地会话位置或导出途径。搜索词中不带本机路径、用户名或聊天内容。
 
 先只看获准目录及文件属性，按位置和文件类型估算数量与大小。此时不读文件头、标题、索引、数据库表、正文或文件指纹，不运行会显示首条提示的列表命令（如 [agy conversations list](https://antigravity.google/docs/cli/conversations/)）。一个会话可能有多个分片，不把文件数直接当作会话数。
 
